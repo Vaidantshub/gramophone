@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #f5ebd8;
+  --color-cream-dark: #ebdec6;
+  --color-maroon: #5a1a1a;
+  --color-maroon-dark: #431111;
+  --color-brass: #b08d45;
+  --color-brass-light: #d0b26d;
+  --color-vinyl: #1c1917;
+  --color-ink-muted: #52453a;
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-poster: var(--font-smokum), var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-shrikhand), var(--font-playfair), Georgia, serif;
+  --font-slab: var(--font-alfa-slab), Georgia, serif;
+  --font-body: var(--font-lora), Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f5ebd8;
+  color: #1c1917;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #f5ebd8;
+  color: #1c1917;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Delicate cotton archival paper grain overlay (zero image download) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Classic double-ruled brass border frame */
+.brass-frame {
+  position: relative;
+  border: 1px solid #b08d45;
+}
+.brass-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(176, 141, 69, 0.4);
+  pointer-events: none;
+}
+
+/* Fine horizontal vinyl groove texture for placeholder discs */
+.vinyl-grooves {
+  background: repeating-radial-gradient(
+    circle at center,
+    #1c1917 0px,
+    #1c1917 2px,
+    #292420 2.6px,
+    #1c1917 3.4px
+  );
+}
+
+/* Slow film-like record spin when enabled */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-gentle {
+  animation: slow-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-gentle {
+    animation: none;
+  }
+}
+
+/* Focus rings that match the listening-room palette */
+:focus-visible {
+  outline: 2px solid #5a1a1a;
+  outline-offset: 2px;
+}
+
+/* Slide-out vinyl sleeve hover & keyboard focus interaction */
+.sleeve-group:hover .sleeve-disc,
+.sleeve-group:focus-within .sleeve-disc,
+.sleeve-group[data-open="true"] .sleeve-disc {
+  transform: translateX(36%) rotate(22deg);
+}
+
+.sleeve-disc {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleeve-disc {
+    transition: none;
+  }
+}
+
+/* Aged kraft-paper radiating sunburst poster background (inspired by vintage woodblock prints) */
+.vintage-sunburst {
+  position: relative;
+  isolation: isolate;
+  background-color: #9b7d59;
+  background-image:
+    radial-gradient(ellipse at 50% 54%, #cbb08c 0%, #ad8e68 46%, #7d5f3f 82%, #5c4329 100%);
+}
+
+.vintage-sunburst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from -3deg at 50% 62%,
+    rgba(244, 228, 198, 0.24) 0deg 8.5deg,
+    rgba(80, 54, 30, 0.2) 8.5deg 17deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse at 50% 54%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 75%, rgba(0, 0, 0, 0.42) 100%);
+  mask-image: radial-gradient(ellipse at 50% 54%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 75%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.vintage-sunburst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.35'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)' opacity='0.55'/%3E%3Cpath d='M0 112 L94 98 L192 126 L320 104' stroke='%23f5ebd8' stroke-width='0.7' fill='none' opacity='0.38'/%3E%3Cpath d='M42 0 L68 128 L52 248 L74 320' stroke='%233d2815' stroke-width='0.6' fill='none' opacity='0.28'/%3E%3Cpath d='M218 0 L196 144 L234 320' stroke='%23f5ebd8' stroke-width='0.6' fill='none' opacity='0.28'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Layered 3D Tuscan woodblock typography: red hatched face, cream rim, dark navy-slate extrusion */
+.vintage-3d-text {
+  position: relative;
+  display: block;
+  font-family: var(--font-poster);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  line-height: 0.96;
+  color: transparent;
+}
+
+.vintage-3d-text::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: #f4e7cc;
+  -webkit-text-stroke: 0.055em #f4e7cc;
+  text-shadow:
+    0.018em 0.018em 0 #262938,
+    0.03em 0.03em 0 #f4e7cc,
+    0.045em 0.045em 0 #f4e7cc,
+    0.06em 0.06em 0 #2b2e3f,
+    0.075em 0.075em 0 #2b2e3f,
+    0.09em 0.09em 0 #222534,
+    0.105em 0.105em 0 #222534,
+    0.12em 0.12em 0 #1c1f2c,
+    0.145em 0.16em 0.11em rgba(24, 14, 8, 0.44);
+}
+
+.vintage-3d-face {
+  position: relative;
+  z-index: 1;
+  display: block;
+  background-image: repeating-linear-gradient(
+    -38deg,
+    #ca4931 0px,
+    #ca4931 2.2px,
+    #9c2c1b 2.2px,
+    #9c2c1b 3.9px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 0.4px rgba(130, 30, 18, 0.55));
+}
+
+/* Chunky heritage-banded retro slab numeral (inspired by the 1980 reference card) */
+.retro-year {
+  display: inline-block;
+  font-family: var(--font-slab);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background-image: linear-gradient(
+    to bottom,
+    #f5ebd8 0%,
+    #f5ebd8 24%,
+    #c89d4c 24%,
+    #c89d4c 50%,
+    #9e2e1d 50%,
+    #9e2e1d 76%,
+    #5a1a1a 76%,
+    #5a1a1a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #262938;
+  filter: drop-shadow(2px 2px 0 #262938) drop-shadow(2px 2px 0 rgba(176, 141, 69, 0.55));
+}
+
+/* Bold hand-painted retro brush script with layered heritage shadow (Prostteo / Vintage style) */
+.retro-script-light {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: #f5ebd8;
+  letter-spacing: 0.01em;
+  text-shadow:
+    2px 2px 0 #9e2e1d,
+    4px 4px 0 #2b1810,
+    5.5px 5.5px 0 rgba(176, 141, 69, 0.45);
+}
+
+.retro-script-maroon {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: #5a1a1a;
+  letter-spacing: 0.01em;
+  text-shadow:
+    1.5px 1.5px 0 #f5ebd8,
+    3px 3px 0 rgba(176, 141, 69, 0.6);
+}
